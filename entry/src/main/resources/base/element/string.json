@@ -1,0 +1,36 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "World Clock Mini module"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "description"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "World Clock Mini"
+    },
+    {
+      "name": "empty_world_clocks",
+      "value": "No Clocks Added.\nTap on\n'Add Clock'\nto add a clock"
+    },
+    {
+      "name": "my_world_clocks",
+      "value": "World Clocks"
+    },
+    {
+      "name": "add_clock",
+      "value": "Add Clock"
+    },
+    {
+      "name": "select_city",
+      "value": "Select City"
+    },
+    {
+      "name": "delete_label",
+      "value": "Delete"
+    }
+  ]
+}

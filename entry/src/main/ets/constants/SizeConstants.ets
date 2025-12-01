@@ -1,0 +1,14 @@
+export class SizeConstants {
+  /**
+   * Full percentage setting.
+   */
+  static readonly FULL_PERCENT: string = '100%';
+  /**
+   * 86% percent value.
+   */
+  static readonly PERCENT_86 = '86%';
+  /**
+   * 80% percent value.
+   */
+  static readonly PERCENT_80 = '80%';
+}

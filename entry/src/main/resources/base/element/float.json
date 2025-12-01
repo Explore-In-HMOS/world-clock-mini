@@ -1,0 +1,76 @@
+{
+  "float": [
+    {
+      "name": "px_watch_size",
+      "value": "466px"
+    },
+    {
+      "name": "px_watch_radius",
+      "value": "233px"
+    },
+    {
+      "name": "24px",
+      "value": "24px"
+    },
+    {
+      "name": "margin_2",
+      "value": "2vp"
+    },
+    {
+      "name": "margin_4",
+      "value": "4vp"
+    },
+    {
+      "name": "margin_6",
+      "value": "6vp"
+    },
+    {
+      "name": "margin_8",
+      "value": "8vp"
+    },
+    {
+      "name": "margin_10",
+      "value": "10vp"
+    },
+    {
+      "name": "margin_12",
+      "value": "12vp"
+    },
+    {
+      "name": "margin_16",
+      "value": "16vp"
+    },
+    {
+      "name": "margin_24",
+      "value": "24vp"
+    },
+    {
+      "name": "list_item_country_font_size",
+      "value": "8fp"
+    },
+    {
+      "name": "list_item_diff_font_size",
+      "value": "10fp"
+    },
+    {
+      "name": "list_item_city_font_size",
+      "value": "12fp"
+    },
+    {
+      "name": "list_item_city_name_font_size",
+      "value": "14fp"
+    },
+    {
+      "name": "empty_list_font_size",
+      "value": "18fp"
+    },
+    {
+      "name": "list_header_font_size",
+      "value": "20fp"
+    },
+    {
+      "name": "list_item_time_font_size",
+      "value": "26fp"
+    }
+  ]
+}
