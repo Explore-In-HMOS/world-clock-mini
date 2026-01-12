@@ -151,7 +151,7 @@ struct MyWorldClocksPage {
                     this.viewModel.deleteClock(cityClock);
                   })
                 },
-                actionAreaDistance: 56,
+                actionAreaDistance: 56
               }
             })
           }, (cityClock: SavedClock, index: number) => `${cityClock.id}-${index}`)

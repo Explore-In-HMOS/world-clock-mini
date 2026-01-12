@@ -20,7 +20,7 @@ export function getCityTime(currentDate: Date, timeZone: string): string {
   const fixedHour = (hNum + 24) % 24; // 24 -> 0 (and keeps others valid)
   const hh = (fixedHour < 10 ? '0' : '') + fixedHour;
 
-  const result = hh + ':' + mStr;
+  const result = `${hh}:${mStr}`;
   return result;
 }
 
@@ -36,7 +36,7 @@ export function getTimeDifferenceLabel(currentDate: Date, cityTimeZone: string):
     hour12: false,
     day: '2-digit',
     hour: '2-digit',
-    minute: '2-digit',
+    minute: '2-digit'
   });
 
   const parts = fmt.formatToParts(currentDate);

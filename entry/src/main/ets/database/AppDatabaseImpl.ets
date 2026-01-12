@@ -46,7 +46,7 @@ export class AppDatabaseImpl extends AppDatabase {
           id: resultSet.getLong(resultSet.getColumnIndex('id')),
           name: resultSet.getString(resultSet.getColumnIndex('name')),
           country: resultSet.getString(resultSet.getColumnIndex('country')),
-          timeZone: resultSet.getString(resultSet.getColumnIndex('timezone')),
+          timeZone: resultSet.getString(resultSet.getColumnIndex('timezone'))
         };
         results.push(clock);
       }
@@ -93,7 +93,7 @@ export class AppDatabaseImpl extends AppDatabase {
           id: resultSet.getLong(resultSet.getColumnIndex('id')),
           name: resultSet.getString(resultSet.getColumnIndex('name')),
           country: resultSet.getString(resultSet.getColumnIndex('country')),
-          timeZone: resultSet.getString(resultSet.getColumnIndex('timezone')),
+          timeZone: resultSet.getString(resultSet.getColumnIndex('timezone'))
         };
         results.push(clock);
       }

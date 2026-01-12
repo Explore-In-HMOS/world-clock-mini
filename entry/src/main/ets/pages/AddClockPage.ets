@@ -57,7 +57,7 @@ struct AddClockPage {
     backgroundColor: ColorMetrics.resourceColor($r('app.color.disabled_color')),
     fontColor: ColorMetrics.resourceColor($r('app.color.font_disabled_color')),
     shadowColor: ColorMetrics.resourceColor($r('app.color.background_color')),
-    pressedFontColor: ColorMetrics.resourceColor($r('app.color.font_disabled_color')),
+    pressedFontColor: ColorMetrics.resourceColor($r('app.color.font_disabled_color'))
   });
 
   activateButton() {
@@ -75,75 +75,69 @@ struct AddClockPage {
 
   build() {
     NavDestination() {
-      Column() {
-        Row() {
-          Stack() {
-            ArcList({ header: this.headerComponent, scroller: this.scrollerForList, initialIndex: 0 }) {
-              ForEach(ALL_CITIES, (city: StaticCityClock) => {
-                ArcListItem() {
-                  CityCard({
-                    cityName: city.name,
-                    cityCountry: city.country,
-                    isSelected: city.id === this.selectedCity?.id,
-                    onCardClicked: () => {
-                      this.selectedCity = city;
-                      this.activateButton();
-                    }
-                  })
-                }
-                .width(SizeConstants.PERCENT_86)
-              }, (city: StaticCityClock) => city.name)
-            }
-            .scrollBar(BarState.Off)
-            .onScrollIndex((_firstIndex: number, _lastIndex: number, centerIndex: number) => {
-              if (centerIndex < ALL_CITIES.length) {
-                const currentCity = ALL_CITIES[centerIndex];
-                const letterIndex = CITY_ALPHABETS.indexOf(currentCity.name.charAt(0));
-                if (letterIndex !== -1) {
-                  this.indexerIndex = letterIndex;
-                }
-              }
-            })
-            .space(LengthMetrics.resource($r('app.float.margin_4')))
-            .focusable(true)
-            .focusOnTouch(true)
-            .defaultFocus(true)
-            .width(SizeConstants.FULL_PERCENT)
-            .height(SizeConstants.FULL_PERCENT)
-
-            ArcButton({
-              options: this.bottomBtnOptions
-            })
-
-            ArcAlphabetIndexer({ arrayValue: CITY_ALPHABETS, selected: 0 })
-              .autoCollapse(true)
-              .width($r('app.float.px_watch_size'))
-              .height($r('app.float.px_watch_size'))
-              .usePopup(false)
-              .selected(this.indexerIndex)
-              .onSelect((index: number) => {
-                this.indexerIndex = index;
-                const selectedLetter = CITY_ALPHABETS[index];
-                if (selectedLetter) {
-                  const cityIndex = ALL_CITIES.findIndex((city) => city.name.startsWith(selectedLetter));
-                  if (cityIndex > -1) {
-                    this.scrollerForList.scrollToIndex(cityIndex);
-                  }
+      Stack() {
+        ArcList({ header: this.headerComponent, scroller: this.scrollerForList, initialIndex: 0 }) {
+          ForEach(ALL_CITIES, (city: StaticCityClock) => {
+            ArcListItem() {
+              CityCard({
+                cityName: city.name,
+                cityCountry: city.country,
+                isSelected: city.id === this.selectedCity?.id,
+                onCardClicked: () => {
+                  this.selectedCity = city;
+                  this.activateButton();
                 }
               })
-              .hitTestBehavior(HitTestMode.Transparent)
-              .selectedColor(ColorMetrics.resourceColor($r('app.color.on_brand_color')))
-              .selectedBackgroundColor(ColorMetrics.resourceColor($r('app.color.brand_color')))
-              .color(ColorMetrics.resourceColor($r('app.color.brand_color')))
-              .itemSize(LengthMetrics.resource($r('app.float.24px')))
-          }
-          .width(SizeConstants.FULL_PERCENT)
-          .height(SizeConstants.FULL_PERCENT)
-          .alignContent(Alignment.Bottom)
+            }
+            .width(SizeConstants.PERCENT_86)
+          }, (city: StaticCityClock) => city.name)
         }
+        .scrollBar(BarState.Off)
+        .onScrollIndex((_firstIndex: number, _lastIndex: number, centerIndex: number) => {
+          if (centerIndex < ALL_CITIES.length) {
+            const currentCity = ALL_CITIES[centerIndex];
+            const letterIndex = CITY_ALPHABETS.indexOf(currentCity.name.charAt(0));
+            if (letterIndex !== -1) {
+              this.indexerIndex = letterIndex;
+            }
+          }
+        })
+        .space(LengthMetrics.resource($r('app.float.margin_4')))
+        .focusable(true)
+        .focusOnTouch(true)
+        .defaultFocus(true)
         .width(SizeConstants.FULL_PERCENT)
         .height(SizeConstants.FULL_PERCENT)
+
+        ArcButton({
+          options: this.bottomBtnOptions
+        })
+
+        ArcAlphabetIndexer({ arrayValue: CITY_ALPHABETS, selected: 0 })
+          .autoCollapse(true)
+          .width($r('app.float.px_watch_size'))
+          .height($r('app.float.px_watch_size'))
+          .usePopup(false)
+          .selected(this.indexerIndex)
+          .onSelect((index: number) => {
+            this.indexerIndex = index;
+            const selectedLetter = CITY_ALPHABETS[index];
+            if (selectedLetter) {
+              const cityIndex = ALL_CITIES.findIndex((city) => city.name.startsWith(selectedLetter));
+              if (cityIndex > -1) {
+                this.scrollerForList.scrollToIndex(cityIndex);
+              }
+            }
+          })
+          .hitTestBehavior(HitTestMode.Transparent)
+          .selectedColor(ColorMetrics.resourceColor($r('app.color.on_brand_color')))
+          .selectedBackgroundColor(ColorMetrics.resourceColor($r('app.color.brand_color')))
+          .color(ColorMetrics.resourceColor($r('app.color.brand_color')))
+          .itemSize(LengthMetrics.resource($r('app.float.24px')))
       }
+      .width(SizeConstants.FULL_PERCENT)
+      .height(SizeConstants.FULL_PERCENT)
+      .alignContent(Alignment.Bottom)
     }
     .borderRadius($r('app.float.px_watch_radius'))
     .backgroundColor($r('app.color.background_color'))
